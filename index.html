@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nenad Babić — Prijava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1E3D;
+    --navy-soft:#3B4E6E;
+    --blue:#1E5AF0;
+    --blue-deep:#123FB0;
+    --blue-light:#EAF1FF;
+    --blue-mist:#F4F7FE;
+    --white:#FFFFFF;
+    --border:#DCE6FB;
+    --green:#1EB980;
+    --shadow: 0 20px 50px -20px rgba(11,30,61,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Manrope', sans-serif;
+    background:
+      radial-gradient(circle at 12% -10%, rgba(30,90,240,0.16), transparent 45%),
+      radial-gradient(circle at 100% 110%, rgba(30,90,240,0.12), transparent 50%),
+      var(--blue-mist);
+    color:var(--navy);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+  .stage{
+    width:100%;
+    max-width:560px;
+  }
+  .brandline{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+    padding-left:4px;
+  }
+  .brandline .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--blue);
+    box-shadow:0 0 0 4px var(--blue-light);
+  }
+  .brandline span{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--navy-soft);
+  }
+  .card{
+    background:var(--white);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+    overflow:hidden;
+  }
+  /* progress checklist */
+  .progress-wrap{
+    padding:22px 28px 0 28px;
+  }
+  .progress-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:10px;
+  }
+  .progress-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--navy-soft);
+  }
+  .progress-count{
+    font-family:'Unbounded', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:var(--blue-deep);
+  }
+  .segments{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:6px;
+    margin-bottom:20px;
+  }
+  .segments .seg{
+    height:6px;
+    border-radius:4px;
+    background:var(--border);
+    transition:background .35s ease;
+  }
+  .segments .seg.done{ background:var(--blue); }
+  .segments .seg.current{ background:linear-gradient(90deg, var(--blue), var(--blue-light)); }
+
+  .panels{ position:relative; padding:6px 28px 28px 28px; }
+  .panel{ display:none; animation:fadeIn .38s ease; }
+  .panel.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  .eyebrow{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--blue-deep);
+    margin:0 0 10px 0;
+  }
+  h1.title{
+    font-family:'Unbounded', sans-serif;
+    font-size:26px;
+    line-height:1.25;
+    font-weight:700;
+    margin:0 0 14px 0;
+    color:var(--navy);
+  }
+  h2.question{
+    font-family:'Unbounded', sans-serif;
+    font-size:21px;
+    line-height:1.35;
+    font-weight:600;
+    margin:0 0 18px 0;
+    color:var(--navy);
+  }
+  p.copy{
+    font-size:15px;
+    line-height:1.65;
+    color:var(--navy-soft);
+    margin:0 0 14px 0;
+  }
+  p.copy strong{ color:var(--navy); }
+
+  .field{
+    width:100%;
+    padding:16px 18px;
+    border-radius:14px;
+    border:1.5px solid var(--border);
+    background:var(--blue-mist);
+    font-family:'Manrope', sans-serif;
+    font-size:16px;
+    color:var(--navy);
+    outline:none;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .field::placeholder{ color:#9AABC9; }
+  .field:focus{
+    border-color:var(--blue);
+    background:var(--white);
+  }
+  .field.error{ border-color:#E0435A; }
+  .error-msg{
+    color:#E0435A;
+    font-size:13px;
+    font-weight:600;
+    margin-top:8px;
+    display:none;
+  }
+  .error-msg.show{ display:block; }
+
+  .choice-grid{ display:flex; flex-direction:column; gap:12px; }
+  .choice{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px 18px;
+    border-radius:14px;
+    border:1.5px solid var(--border);
+    background:var(--blue-mist);
+    cursor:pointer;
+    transition:border-color .2s ease, background .2s ease, transform .12s ease;
+  }
+  .choice:hover{ border-color:#B7CBF7; transform:translateY(-1px); }
+  .choice.selected{
+    border-color:var(--blue);
+    background:var(--blue-light);
+  }
+  .choice .radio{
+    width:20px;height:20px;
+    border-radius:50%;
+    border:2px solid #B7CBF7;
+    flex:0 0 20px;
+    position:relative;
+    background:var(--white);
+  }
+  .choice.selected .radio{ border-color:var(--blue); }
+  .choice.selected .radio::after{
+    content:'';
+    position:absolute;
+    inset:3px;
+    border-radius:50%;
+    background:var(--blue);
+  }
+  .choice .icon{
+    width:34px;height:34px;
+    border-radius:10px;
+    background:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    flex:0 0 34px;
+    border:1px solid var(--border);
+  }
+  .choice .icon svg{ width:18px;height:18px; }
+  .choice .label{ font-weight:700; font-size:15.5px; color:var(--navy); }
+  .choice .sublabel{ font-size:12.5px; color:var(--navy-soft); font-weight:500; }
+
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:24px;
+  }
+  .btn{
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{
+    flex:1;
+    padding:16px 20px;
+    background:var(--blue);
+    color:var(--white);
+    box-shadow:0 12px 24px -10px rgba(30,90,240,0.55);
+  }
+  .btn-primary:hover{ background:var(--blue-deep); transform:translateY(-1px); }
+  .btn-back{
+    padding:16px 16px;
+    background:transparent;
+    color:var(--navy-soft);
+    font-weight:600;
+  }
+  .btn-back:hover{ color:var(--navy); }
+  .hint{
+    font-size:12.5px;
+    color:#9AABC9;
+    margin-top:10px;
+    text-align:center;
+  }
+
+  /* intro screen extras */
+  .badge-row{ display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+  .badge{
+    display:flex; align-items:center; gap:8px;
+    background:var(--blue-light);
+    color:var(--blue-deep);
+    font-size:12.5px;
+    font-weight:700;
+    padding:8px 12px;
+    border-radius:999px;
+  }
+  .badge svg{ width:14px;height:14px; }
+
+  /* thank you screen */
+  .success-icon{
+    width:60px;height:60px;
+    border-radius:50%;
+    background:var(--blue-light);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .success-icon svg{ width:28px;height:28px; }
+  .summary{
+    background:var(--blue-mist);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-top:18px;
+  }
+  .summary div{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:8px 0;
+    font-size:14px;
+    border-bottom:1px dashed var(--border);
+  }
+  .summary div:last-child{ border-bottom:none; }
+  .summary .k{ color:var(--navy-soft); font-weight:600; }
+  .summary .v{ color:var(--navy); font-weight:700; text-align:right; }
+
+  @media (max-width:480px){
+    .panels{ padding:6px 20px 22px 20px; }
+    .progress-wrap{ padding:20px 20px 0 20px; }
+    h1.title{ font-size:22px; }
+    h2.question{ font-size:19px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="brandline"><span class="dot"></span><span>Nenad Babić Coaching</span></div>
+
+  <div class="card">
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-top">
+        <span class="progress-label">Provera kandidature</span>
+        <span class="progress-count" id="progressCount">Korak 1 / 6</span>
+      </div>
+      <div class="segments" id="segments">
+        <div class="seg" data-i="1"></div>
+        <div class="seg" data-i="2"></div>
+        <div class="seg" data-i="3"></div>
+        <div class="seg" data-i="4"></div>
+        <div class="seg" data-i="5"></div>
+        <div class="seg" data-i="6"></div>
+      </div>
+    </div>
+
+    <div class="panels">
+
+      <!-- INTRO -->
+      <div class="panel active" data-panel="intro">
+        <div class="eyebrow">Prijava za kandidate</div>
+        <h1 class="title">Nenad Babić — saznaj jesi li kandidat?</h1>
+        <p class="copy">Čestitam na prvom koraku prema tvojim rezultatima!</p>
+        <p class="copy">Na osnovu tvojih odgovora, javiću ti se u narednih <strong>24h</strong> i poslati sledeće korake i detalje o programu — šta tačno dobijaš, cene, opcije trajanja i popuste. Samo ako verujem da ti zaista mogu pomoći da ostvariš trajne rezultate.</p>
+        <p class="copy">U slučaju da ti uslovi odgovaraju, možemo dogovoriti saradnju.</p>
+        <div class="badge-row">
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>2 minuta</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>Odgovor za 24h</span>
+        </div>
+        <div class="nav-row">
+          <button class="btn btn-primary" onclick="goStep(1)">Popuni kratku prijavu</button>
+        </div>
+      </div>
+
+      <!-- STEP 1: Ime i prezime -->
+      <div class="panel" data-panel="1">
+        <div class="eyebrow">Pitanje 1 od 6</div>
+        <h2 class="question">Ime i prezime</h2>
+        <input class="field" id="q1" type="text" placeholder="Unesi ime i prezime" autocomplete="name">
+        <div class="error-msg" id="err1">Ovo polje je obavezno.</div>
+        <div class="nav-row">
+          <button class="btn btn-back" onclick="goStep(0)">Nazad</button>
+          <button class="btn btn-primary" onclick="next(1)">Dalje</button>
+        </div>
+        <div class="hint">Pritisni Enter za sledeći korak</div>
+      </div>
+
+      <!-- STEP 2: Glavni cilj -->
+      <div class="panel" data-panel="2">
+        <div class="eyebrow">Pitanje 2 od 6</div>
+        <h2 class="question">Koji je tvoj glavni cilj koji želiš da ostvariš kroz saradnju?</h2>
+        <input class="field" id="q2" type="text" placeholder="Npr. da smršam, da dobijem mišićnu masu...">
+        <div class="error-msg" id="err2">Ovo polje je obavezno.</div>
+        <div class="nav-row">
+          <button class="btn btn-back" onclick="goStep(1)">Nazad</button>
+          <button class="btn btn-primary" onclick="next(2)">Dalje</button>
+        </div>
+        <div class="hint">Pritisni Enter za sledeći korak</div>
+      </div>
+
+      <!-- STEP 3: Najveci problem -->
+      <div class="panel" data-panel="3">
+        <div class="eyebrow">Pitanje 3 od 6</div>
+        <h2 class="question">Šta ti trenutno predstavlja najveći problem da ostvariš svoj cilj?</h2>
+        <input class="field" id="q3" type="text" placeholder="Napiši svojim rečima">
+        <div class="error-msg" id="err3">Ovo polje je obavezno.</div>
+        <div class="nav-row">
+          <button class="btn btn-back" onclick="goStep(2)">Nazad</button>
+          <button class="btn btn-primary" onclick="next(3)">Dalje</button>
+        </div>
+        <div class="hint">Pritisni Enter za sledeći korak</div>
+      </div>
+
+      <!-- STEP 4: Spremnost -->
+      <div class="panel" data-panel="4">
+        <div class="eyebrow">Pitanje 4 od 6</div>
+        <h2 class="question">Jesi li spreman/spremna uložiti vreme i novac u svoj izgled, samopouzdanje i zdravlje?</h2>
+        <div class="choice-grid">
+          <div class="choice" onclick="selectChoice('q4','da',this)">
+            <div class="radio"></div>
+            <div class="label">Da</div>
+          </div>
+          <div class="choice" onclick="selectChoice('q4','ne',this)">
+            <div class="radio"></div>
+            <div class="label">Ne</div>
+          </div>
+        </div>
+        <div class="error-msg" id="err4">Izaberi jedan odgovor.</div>
+        <div class="nav-row">
+          <button class="btn btn-back" onclick="goStep(3)">Nazad</button>
+          <button class="btn btn-primary" onclick="next(4)">Dalje</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Telefon -->
+      <div class="panel" data-panel="5">
+        <div class="eyebrow">Pitanje 5 od 6</div>
+        <h2 class="question">Unesi broj telefona (sa pozivnim brojem)</h2>
+        <input class="field" id="q5" type="tel" placeholder="+381 6X XXX XXXX" autocomplete="tel">
+        <div class="error-msg" id="err5">Unesi validan broj telefona.</div>
+        <div class="nav-row">
+          <button class="btn btn-back" onclick="goStep(4)">Nazad</button>
+          <button class="btn btn-primary" onclick="next(5)">Dalje</button>
+        </div>
+        <div class="hint">Pritisni Enter za sledeći korak</div>
+      </div>
+
+      <!-- STEP 6: Kanal kontakta -->
+      <div class="panel" data-panel="6">
+        <div class="eyebrow">Pitanje 6 od 6 · opciono</div>
+        <h2 class="question">Izaberi gde želiš da te kontaktiram</h2>
+        <div class="choice-grid">
+          <div class="choice" onclick="selectChoice('q6','whatsapp',this)">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M20 12a8 8 0 1 1-3.6-6.7"/><path d="M20 4l-4.5 8L12 9"/></svg></div>
+            <div>
+              <div class="label">WhatsApp</div>
+              <div class="sublabel">Poruka + poziv</div>
+            </div>
+            <div class="radio" style="margin-left:auto;"></div>
+          </div>
+          <div class="choice" onclick="selectChoice('q6','viber',this)">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <div>
+              <div class="label">Viber</div>
+              <div class="sublabel">Poruka + poziv</div>
+            </div>
+            <div class="radio" style="margin-left:auto;"></div>
+          </div>
+        </div>
+        <div class="nav-row">
+          <button class="btn btn-back" onclick="goStep(5)">Nazad</button>
+          <button class="btn btn-primary" onclick="submitForm()">Pošalji prijavu</button>
+        </div>
+      </div>
+
+      <!-- THANK YOU -->
+      <div class="panel" data-panel="done">
+        <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+        <h1 class="title">Prijava je poslata!</h1>
+        <p class="copy">Hvala ti na uloženom vremenu. Pregledaću tvoje odgovore i javiti ti se u narednih <strong>24h</strong> sa detaljima o programu — ako proceniš da ti odgovara, dogovaramo saradnju.</p>
+        <div class="summary" id="summary"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const total = 6;
+  const answers = {};
+
+  function updateProgress(step){
+    const wrap = document.getElementById('progressWrap');
+    const count = document.getElementById('progressCount');
+    if(step === 0 || step === 'done'){
+      wrap.style.display = (step === 'done') ? 'none' : 'block';
+      if(step === 0) count.textContent = 'Korak 1 / ' + total;
+      return;
+    }
+    wrap.style.display = 'block';
+    count.textContent = 'Korak ' + step + ' / ' + total;
+    document.querySelectorAll('.segments .seg').forEach(seg=>{
+      const i = parseInt(seg.dataset.i, 10);
+      seg.classList.toggle('done', i < step);
+      seg.classList.toggle('current', i === step);
+    });
+  }
+
+  function goStep(step){
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelector('.panel[data-panel="' + step + '"]').classList.add('active');
+    updateProgress(step);
+    const input = document.querySelector('.panel[data-panel="' + step + '"] input.field');
+    if(input) setTimeout(()=>input.focus(), 250);
+  }
+
+  function showError(id){
+    document.getElementById('err'+id).classList.add('show');
+    document.getElementById('q'+id).classList.add('error');
+  }
+  function clearError(id){
+    const err = document.getElementById('err'+id);
+    if(err) err.classList.remove('show');
+    const field = document.getElementById('q'+id);
+    if(field) field.classList.remove('error');
+  }
+
+  function next(step){
+    const field = document.getElementById('q'+step);
+    if(field){
+      const val = field.value.trim();
+      if(!val){ showError(step); return; }
+      if(step === 5 && val.replace(/[^0-9]/g,'').length < 8){ showError(step); return; }
+      clearError(step);
+      answers['q'+step] = val;
+    } else {
+      // choice-based step
+      if(!answers['q'+step]){ showError(step); return; }
+      clearError(step);
+    }
+    goStep(step+1);
+  }
+
+  function selectChoice(key, value, el){
+    answers[key] = value;
+    el.parentElement.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+    clearError(key.replace('q',''));
+  }
+
+  ['q1','q2','q3','q5'].forEach(id=>{
+    document.getElementById(id).addEventListener('keydown', e=>{
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        next(parseInt(id.replace('q',''),10));
+      }
+    });
+  });
+
+  function submitForm(){
+    // step 6 is optional — proceed regardless of selection
+    const summary = document.getElementById('summary');
+    const rows = [
+      ['Ime i prezime', answers.q1 || '—'],
+      ['Glavni cilj', answers.q2 || '—'],
+      ['Najveći problem', answers.q3 || '—'],
+      ['Spremnost na ulaganje', answers.q4 === 'da' ? 'Da' : (answers.q4 === 'ne' ? 'Ne' : '—')],
+      ['Telefon', answers.q5 || '—'],
+      ['Preferirani kanal', answers.q6 ? (answers.q6 === 'whatsapp' ? 'WhatsApp' : 'Viber') : 'Nije izabrano']
+    ];
+    summary.innerHTML = rows.map(r => '<div><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');
+
+    // TODO integracija: poveži sa Google Apps Script / Make.com webhook-om ovde
+    // fetch('YOUR_ENDPOINT_URL', { method:'POST', body: JSON.stringify(answers) });
+
+    goStep('done');
+  }
+</script>
+
+</body>
+</html>
